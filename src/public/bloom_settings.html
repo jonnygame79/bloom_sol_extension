@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bloom Settings</title>
+    <link rel="stylesheet" href="style/common.css" />
+    <link rel="stylesheet" href="style/settings.css" />
+  </head>
+  <body>
+    <div class="main-content">
+    <div class="tabNav">
+      <button class="tabButton active" data-tab="presetManagerTab">
+        Preset Manager
+      </button>
+      <button class="tabButton" data-tab="scraperSettingsTab">
+        Scraper Settings
+      </button>
+      <button class="tabButton" data-tab="limitSettingsTab">
+        Limit Settings
+      </button>
+      <button class="tabButton" data-tab="sitePreferencesTab">
+        Site Preferences
+      </button>
+      <button class="tabButton" data-tab="walletSettingsTab">
+        Wallet Settings
+      </button>
+      <button class="tabButton" data-tab="appearanceTab">Appearance</button>
+    </div>
+
+    <div class="settingsContainer activeTab" id="presetManagerTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Bloom Preset Manager</div>
+
+        <div class="fieldsWrapper">
+          <div class="inputRow">
+            <label for="presetName">Preset Label</label>
+            <input
+              type="text"
+              id="presetName"
+              placeholder="e.g. My Bloom Preset"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="buyAmounts">Buy Amounts (SOL)</label>
+            <input
+              type="text"
+              id="buyAmounts"
+              placeholder="e.g. 0.5, 1, 2, 5, 10"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="sellPercents">Sell Percentages (%)</label>
+            <input
+              type="text"
+              id="sellPercents"
+              placeholder="e.g. 10, 20, 50, 100"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="buyFee">Buy Fee (SOL)</label>
+            <input
+              type="number"
+              id="buyFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="buyTip">Buy Tip (SOL)</label>
+            <input
+              type="number"
+              id="buyTip"
+              step="0.001"
+              placeholder="e.g. 0.01"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="buySlippage">Buy Slippage (%)</label>
+            <input type="number" id="buySlippage" placeholder="e.g. 20" />
+          </div>
+          <div class="inputRow">
+            <label for="sellFee">Sell Fee (SOL)</label>
+            <input
+              type="number"
+              id="sellFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="sellTip">Sell Tip (SOL)</label>
+            <input
+              type="number"
+              id="sellTip"
+              step="0.001"
+              placeholder="e.g. 0.01"
+            />
+          </div>
+          <div class="inputRow">
+            <label for="sellSlippage">Sell Slippage (%)</label>
+            <input type="number" id="sellSlippage" placeholder="e.g. 20" />
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Anti-MEV for Buys:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn active"
+                data-value="on"
+                id="antiMevBuyOn"
+              >
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="antiMevBuyOff">
+                Off
+              </button>
+            </div>
+          </div>
+          <div class="presetToggle">
+            <label>Anti-MEV for Sells:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn active"
+                data-value="on"
+                id="antiMevSellOn"
+              >
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="antiMevSellOff">
+                Off
+              </button>
+            </div>
+          </div>
+          <div class="presetToggle">
+            <label>Auto Tip:</label>
+            <div class="toggleButtons">
+              <button class="toggleBtn active" data-value="on" id="autoTipOn">
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="autoTipOff">
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="actionButton saveBtn" id="savePreset">
+          Save Preset
+        </button>
+        <button class="actionButton loadDefaults" id="loadDefaults">
+          Load Defaults
+        </button>
+      </div>
+
+      <div class="settingsSection">
+        <div class="presetList" id="presetList"></div>
+      </div>
+    </div>
+
+    <div class="settingsContainer" id="scraperSettingsTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Bloom Scraper Settings</div>
+        <div class="fieldsWrapper">
+          <div class="twoItems inputRow">
+            <label for="discordAutoBuyAmount"
+              >Discord Auto Buy Amount (SOL)</label
+            >
+            <input
+              type="number"
+              id="discordAutoBuyAmount"
+              step="0.001"
+              placeholder="e.g. 0.25"
+            />
+          </div>
+          <div class="twoItems inputRow">
+            <label for="telegramAutoBuyAmount"
+              >Telegram Auto Buy Amount (SOL)</label
+            >
+            <input
+              type="number"
+              id="telegramAutoBuyAmount"
+              step="0.001"
+              placeholder="e.g. 0.25"
+            />
+          </div>
+          
+          <div class="twoItems inputRow">
+            <label for="autoBuyPriorityFee">Auto Buy Priority Fee (SOL)</label>
+            <input
+              type="number"
+              id="autoBuyPriorityFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          <div class="twoItems inputRow">
+            <label for="autoBuyProcessorTip">Auto Buy Processor Tip (SOL)</label>
+            <input
+              type="number"
+              id="autoBuyProcessorTip"
+              step="0.001"
+              placeholder="e.g. 0.01"
+            />
+          </div>
+          
+          <div class="twoItems inputRow">
+            <label for="minLiquidity">Min Liquidity (USD)</label>
+            <input
+              type="number"
+              id="minLiquidity"
+              step="1"
+              placeholder="e.g. 10000"
+            />
+          </div>
+          <div class="twoItems inputRow">
+            <label for="maxLiquidity">Max Liquidity (USD)</label>
+            <input
+              type="number"
+              id="maxLiquidity"
+              step="1"
+              placeholder="e.g. 1000000"
+            />
+          </div>
+          <div class="twoItems inputRow">
+            <label for="minMarketCap">Min Market Cap (USD)</label>
+            <input
+              type="number"
+              id="minMarketCap"
+              step="1"
+              placeholder="e.g. 50000"
+            />
+          </div>
+          <div class="twoItems inputRow">
+            <label for="maxMarketCap">Max Market Cap (USD)</label>
+            <input
+              type="number"
+              id="maxMarketCap"
+              step="1"
+              placeholder="e.g. 5000000"
+            />
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Skip contract if previously bought:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn active"
+                data-value="on"
+                id="skipContractOn"
+              >
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="skipContractOff">
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="actionButton saveBtn" id="saveScraperSettings">
+          Save Settings
+        </button>
+      </div>
+    </div>
+
+    <div class="settingsContainer" id="limitSettingsTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Limit Order Settings</div>
+        <div class="fieldsWrapper">
+          <div class="threeItems inputRow">
+            <label for="limitBuySlippage">Limit Buy Slippage (%)</label>
+            <input type="number" id="limitBuySlippage" placeholder="e.g. 15" />
+          </div>
+          <div class="threeItems inputRow">
+            <label for="limitBuyPriorityFee">Limit Buy Priority Fee (SOL)</label>
+            <input
+              type="number"
+              id="limitBuyPriorityFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          <div class="threeItems inputRow">
+            <label for="limitBuyTip">Limit Buy Tip (SOL)</label>
+            <input
+              type="number"
+              id="limitBuyTip"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          
+          <div class="threeItems inputRow">
+            <label for="limitSellSlippage">Limit Sell Slippage (%)</label>
+            <input type="number" id="limitSellSlippage" placeholder="e.g. 15" />
+          </div>
+          <div class="threeItems inputRow">
+            <label for="limitSellPriorityFee">Limit Sell Priority Fee (SOL)</label>
+            <input
+              type="number"
+              id="limitSellPriorityFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+            />
+          </div>
+          <div class="threeItems inputRow">
+            <label for="limitSellTip">Limit Sell Tip (SOL)</label>
+            <input
+              type="number"
+              id="limitSellTip"
+              step="0.001"
+              placeholder="e.g. 0.01"
+            />
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Allow High Impact (Risky Mode):</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn"
+                data-value="on"
+                id="allowHighImpactOn"
+              >
+                On
+              </button>
+              <button
+                class="toggleBtn active"
+                data-value="off"
+                id="allowHighImpactOff"
+              >
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <button
+          class="actionButton saveBtn"
+          id="saveLimitSettings"
+          style="margin-bottom: 0"
+        >
+          Save Limit Settings
+        </button>
+      </div>
+
+      <div class="settingsSection">
+        <div class="headerTitle">Anti-MEV Settings</div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Anti-MEV for Limit Buys:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn active"
+                data-value="on"
+                id="limitAntiMevBuyOn"
+              >
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="limitAntiMevBuyOff">
+                Off
+              </button>
+            </div>
+          </div>
+          <div class="presetToggle">
+            <label>Anti-MEV for Limit Sells:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn"
+                data-value="on"
+                id="limitAntiMevSellOn"
+              >
+                On
+              </button>
+              <button class="toggleBtn active" data-value="off" id="limitAntiMevSellOff">
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="actionButton saveBtn" id="saveAntiMevSettings">
+          Save Anti-MEV Settings
+        </button>
+      </div>
+
+      <div class="settingsSection">
+        <div class="headerTitle">Dev Sell Settings</div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label style="margin-right: 61px"
+              >Automatically sell when dev sells:</label
+            >
+            <div class="toggleButtons">
+              <button class="toggleBtn" data-value="on" id="devSellOn">
+                On
+              </button>
+              <button class="toggleBtn active" data-value="off" id="devSellOff">
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Add "Dev Sell" quick order buttons to Panel:</label>
+            <div class="toggleButtons">
+              <button class="toggleBtn" data-value="on" id="devSellBtnOn">
+                On
+              </button>
+              <button
+                class="toggleBtn active"
+                data-value="off"
+                id="devSellBtnOff"
+              >
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Only trigger when dev sells 100% of his holdings:</label>
+            <div class="toggleButtons">
+              <button class="toggleBtn" data-value="on" id="devSellWholeAmtOn">
+                On
+              </button>
+              <button
+                class="toggleBtn active"
+                data-value="off"
+                id="devSellWholeAmtOff"
+              >
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0"></div>
+
+        <div class="fieldsWrapper" id="devSellSettingsInputs">
+          <div class="fourItems inputRow">
+            <label for="devSellBuyAmount">Buy Amount (SOL)</label>
+            <input
+              type="number"
+              id="devSellBuyAmount"
+              placeholder="e.g. 0.5"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellBuySlippage">Buy Slippage (%)</label>
+            <input
+              type="number"
+              id="devSellBuySlippage"
+              placeholder="e.g. 15"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellBuyPriorityFee">Buy Priority Fee (SOL)</label>
+            <input
+              type="number"
+              id="devSellBuyPriorityFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellBuyBundleTip">Buy Bundle Tip (SOL)</label>
+            <input
+              type="number"
+              id="devSellBuyBundleTip"
+              placeholder="e.g. 0.01"
+              disabled
+            />
+          </div>
+          
+          <div class="fourItems inputRow">
+            <label for="devSellSellAmount">Sell Amount (%)</label>
+            <input
+              type="number"
+              id="devSellSellAmount"
+              placeholder="e.g. 20"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellSellSlippage">Sell Slippage (%)</label>
+            <input
+              type="number"
+              id="devSellSellSlippage"
+              placeholder="e.g. 5"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellSellPriorityFee">Sell Priority Fee (SOL)</label>
+            <input
+              type="number"
+              id="devSellSellPriorityFee"
+              step="0.001"
+              placeholder="e.g. 0.005"
+              disabled
+            />
+          </div>
+          <div class="fourItems inputRow">
+            <label for="devSellSellBundleTip">Sell Bundle Tip (SOL)</label>
+            <input
+              type="number"
+              id="devSellSellBundleTip"
+              step="0.001"
+              placeholder="e.g. 0.01"
+              disabled
+            />
+          </div>
+        </div>
+        <button class="actionButton saveBtn" id="saveDevSellSettings">
+          Save Dev Sell Settings
+        </button>
+      </div>
+    </div>
+
+    <div class="settingsContainer" id="sitePreferencesTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Site Preferences</div>
+        <div class="sitePreferencesList" id="sitePreferencesList"></div>
+        <button class="actionButton saveBtn" id="saveSitePreferences">
+          Save Site Preferences
+        </button>
+      </div>
+    </div>
+
+    <div class="settingsContainer" id="walletSettingsTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Wallet Settings</div>
+        <div class="fieldsWrapper">
+          <div class="presetToggle">
+            <label>Buy Amount Distribution:</label>
+            <div class="toggleButtons">
+              <button
+                class="toggleBtn"
+                data-value="split"
+                id="distributionSplit"
+              >
+                Split Amount
+              </button>
+              <button
+                class="toggleBtn active"
+                data-value="each"
+                id="distributionEach"
+              >
+                Full Amount Each
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div
+            style="
+              width: 100%;
+              padding: 16px;
+              background: rgba(0, 0, 0, 0.2);
+              border-radius: 8px;
+              border: 1px solid #5e5e68;
+            "
+          >
+            <div
+              style="
+                font-size: 14px;
+                color: white;
+                font-weight: 600;
+                margin-bottom: 12px;
+              "
+            >
+              Distribution Modes:
+            </div>
+            <div
+              style="
+                font-size: 13px;
+                color: #dddf;
+                line-height: 1.5;
+                margin-bottom: 10px;
+              "
+            >
+              <strong style="color: #eea7ed">Split Amount:</strong> The buy
+              amount is divided equally across all active wallets.
+              <br />Example: 1 SOL with 5 wallets = 0.2 SOL per wallet
+            </div>
+            <div style="font-size: 13px; color: #dddf; line-height: 1.5">
+              <strong style="color: #eea7ed">Full Amount Each:</strong> Each
+              active wallet buys the full specified amount. <br />Example: 1 SOL
+              with 5 wallets = 1 SOL per wallet (5 SOL total)
+            </div>
+          </div>
+        </div>
+        
+        <div class="settingsSection" style="margin-top: 24px;">
+          <div class="headerTitle">Active Wallets</div>
+          <div class="fieldsWrapper" style="margin-bottom: 0">
+            <div
+              style="
+                width: 100%;
+                padding: 16px;
+                background: rgba(0, 0, 0, 0.15);
+                border-radius: 8px;
+                border: 1px solid #5e5e68;
+                min-height: 120px;
+              "
+            >
+              <div
+                style="
+                  font-size: 13px;
+                  color: #dddf;
+                  margin-bottom: 16px;
+                  text-align: center;
+                "
+              >
+                Select which wallets should be active for spot trading:
+              </div>
+              <div id="walletsList" class="wallets-list">
+                <div class="loading-wallets" style="text-align: center; color: #888; font-style: italic;">
+                  Loading wallets...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="actionButton saveBtn"
+          id="saveWalletSettings"
+          style="margin-top: 16px"
+        >
+          Save Wallet Settings
+        </button>
+        <button
+          class="actionButton loadDefaults"
+          id="refreshWallets"
+          style="margin-top: 16px"
+        >
+          Refresh Wallets
+        </button>
+      </div>
+    </div>
+
+    <div class="settingsContainer" id="appearanceTab">
+      <div class="settingsSection">
+        <div class="headerTitle">Audio Settings</div>
+        <div class="fieldsWrapper" style="margin-bottom: 0">
+          <div class="presetToggle">
+            <label>Notification Sounds:</label>
+            <div class="toggleButtons">
+              <button class="toggleBtn active" data-value="on" id="notificationSoundOn">
+                On
+              </button>
+              <button class="toggleBtn" data-value="off" id="notificationSoundOff">
+                Off
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="actionButton saveBtn" id="saveAudioSettings">
+          Save Audio Settings
+        </button>
+      </div>
+
+      <div class="settingsSection">
+        <div class="headerTitle">Background Settings</div>
+        <div class="fieldsWrapper">
+          <div class="inputRow">
+            <label for="backgroundImage">Custom Background Image</label>
+            <div class="fileInputWrapper">
+              <input
+                type="file"
+                id="backgroundImage"
+                accept="image/jpeg, image/png, image/webp, image/bmp, image/tiff, image/svg+xml"
+              />
+              <button class="actionButton resetBtn" id="resetBackground">
+                Reset to Default
+              </button>
+            </div>
+          </div>
+          <div class="backgroundPreview" id="backgroundPreview">
+            <img
+              id="previewImage"
+              src=""
+              style="display: none; max-width: 100px; border-radius: 8px"
+            />
+            <div class="previewText" id="previewText">
+              Current background: Default
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="fieldsWrapper"
+          style="margin-top: 20px; margin-bottom: 20px"
+        >
+          <div class="inputRow" style="flex: 100%">
+            <label for="backgroundOpacity">Background Opacity</label>
+            <div class="sliderContainer">
+              <input
+                type="range"
+                id="backgroundOpacity"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+                data-display="opacityValue"
+              />
+              <span id="opacityValue">0.50</span>
+            </div>
+            <div class="helpText">
+              Adjust the opacity of the background overlay (higher values make
+              the background more visible).
+            </div>
+          </div>
+        </div>
+
+        <div class="fieldsWrapper" style="margin-top: 20px">
+          <div class="inputRow" style="flex: 100%">
+            <label for="gifBackgroundUrl">GIF Background URL</label>
+            <input
+              type="text"
+              id="gifBackgroundUrl"
+              placeholder="Enter URL to a GIF image (e.g. https://example.com/animation.gif)"
+            />
+            <div class="helpText">
+              Use a GIF URL instead of uploading files to avoid storage limits.
+            </div>
+          </div>
+          <div
+            class="backgroundPreview"
+            id="gifBackgroundPreview"
+            style="width: 100%; margin-top: 10px"
+          >
+            <img
+              id="previewGifImage"
+              src=""
+              style="display: none; max-width: 200px; border-radius: 8px"
+            />
+            <div class="previewText" id="previewGifText">
+              No GIF background set
+            </div>
+          </div>
+        </div>
+
+        <button class="actionButton saveBtn" id="saveAppearanceSettings">
+          Save Appearance Settings
+        </button>
+      </div>
+    </div>
+    </div>
+
+    <div class="importExportContainer">
+      <button class="actionButton exportBtn" id="exportAllSettings">
+        Export All Settings
+      </button>
+      <button class="actionButton importBtn" id="importAllSettings">
+        Import All Settings
+      </button>
+      <input
+        type="file"
+        id="importFileInput"
+        accept=".json"
+        style="display: none"
+      />
+    </div>
+    <script src="scripts/settings.js"></script>
+  </body>
+</html>
